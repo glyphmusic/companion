@@ -61,7 +61,7 @@ def verify_signature(checksums, signature, tag, key=None):
         result = subprocess.run(['minisign', '-V', '-p', str(key), '-m', str(listing), '-Q'],
                                 capture_output=True, text=True, timeout=10)
     if result.returncode != 0 or result.stdout.strip() != expected:
-        raise ValueError('Dependency checksums are not signed by the Glyph release key')
+        raise ValueError('Dependency checksums are not signed by the Glyph release key (GX-CMP-003)')
 
 
 def target():
@@ -158,7 +158,7 @@ def update(destination=CACHED, bundled=BUNDLED):
         raise ValueError('Missing dependency checksum')
     archive = fetch(base + '/' + asset, 20 * 1024 * 1024, deadline)
     if hashlib.sha256(archive).hexdigest() != expected[0].lower():
-        raise ValueError('Dependency archive checksum mismatch')
+        raise ValueError('Dependency archive checksum mismatch (GX-CMP-003)')
     install(unpack(archive), destination, desired)
     return desired
 
@@ -174,9 +174,9 @@ def main():
     except Exception as error:
         # Do not log request URLs or tokens. Offline startup uses verified cache.
         if cached_version(CACHED):
-            print(f'r-dlp update unavailable ({type(error).__name__}); using verified cache', file=sys.stderr)
+            print(f'r-dlp update unavailable ({type(error).__name__}); using verified cache (GX-CMP-001)', file=sys.stderr)
             return 0
-        print(f'r-dlp cache unavailable ({type(error).__name__}); using bundled resolver', file=sys.stderr)
+        print(f'r-dlp cache unavailable ({type(error).__name__}); using bundled resolver (GX-CMP-002)', file=sys.stderr)
         return 1
 
 

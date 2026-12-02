@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Changed
+
+- **Glyph error codes**: the r-dlp updater's messages now end with the matching Glyph error code (`GX-CMP-001`, `GX-CMP-002`, `GX-CMP-003`), so a log line or support report maps straight to the docs entry.
+
 ## 0.5.0 - 2026-10-23
 
 ### Changed
