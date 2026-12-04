@@ -1,10 +1,11 @@
 # Changelog
 
-## Unreleased
+## 0.5.1 - 2026-12-04
 
 ### Changed
 
 - **Glyph error codes**: the r-dlp updater's messages now end with the matching Glyph error code (`GX-CMP-001`, `GX-CMP-002`, `GX-CMP-003`), so a log line or support report maps straight to the docs entry.
+- **Tunnel over http2**: the Cloudflare tunnel now uses `--protocol http2` instead of QUIC, because home routers and Docker Desktop drop idle UDP and QUIC then hangs for seconds. The updater checks once an hour instead of every 5 minutes and also updates `cloudflared`.
 
 ## 0.5.0 - 2026-10-23
 
