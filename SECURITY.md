@@ -8,7 +8,7 @@ Security fixes ship on `main`, in the latest release tag, and in the latest
 | Version | Supported |
 | --- | --- |
 | Latest release (`0.5.x`) / `main` / `ghcr.io/glyphmusic/companion:latest` | Yes |
-| Older releases | No — update to the latest release or image |
+| Older releases | No, update to the latest release or image |
 
 ## Reporting a vulnerability
 
