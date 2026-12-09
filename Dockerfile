@@ -4,7 +4,7 @@
 FROM rust:1-slim-trixie AS build
 ARG SERVER_REF=v0.8.0
 ARG DESKTOP_REF=v0.8.0
-ARG RDLP_REF=v0.2.0
+ARG RDLP_REF=v0.3.0
 RUN apt-get update && apt-get install -y --no-install-recommends git ca-certificates && rm -rf /var/lib/apt/lists/*
 WORKDIR /src
 # glyph-server expects the app repo next to it (glyph-protocol, site icons).
@@ -25,12 +25,12 @@ WORKDIR /src/glyph-server
 RUN cargo build --release -p glyph-server-native
 
 FROM debian:trixie-slim AS rdlp-build
-ARG RDLP_VERSION=0.2.0
+ARG RDLP_VERSION=0.3.0
 # The bundled fallback is pinned by hash: GitHub alone cannot change it.
 # Raise these together with RDLP_VERSION (values from its SHA256SUMS.txt,
 # after `minisign -Vm SHA256SUMS.txt -p release-key.pub` accepted it).
-ARG RDLP_SHA256_X86_64=00e6d4c721d9124b274d0c623ab4df1de561a8ba320b5b3af195b6640ba7baab
-ARG RDLP_SHA256_AARCH64=644e6a1354f76947952428f097385e20abed2a72639d357a2ee33748258bab91
+ARG RDLP_SHA256_X86_64=c6b693b889875f6dca10316afb87835e6231aad5658148586e8ca281dc3a8054
+ARG RDLP_SHA256_AARCH64=efa0ee88aff4b0633b093a0b2a6f544c30ec803256d9fb6d4cc1220f0cf49c72
 RUN apt-get update && apt-get install -y --no-install-recommends curl ca-certificates && rm -rf /var/lib/apt/lists/*
 WORKDIR /rdlp
 RUN set -eu; \
