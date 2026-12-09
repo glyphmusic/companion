@@ -1,5 +1,5 @@
-# Glyph Companion 0.5.1
+# Glyph Companion 0.5.2
 
-- The r-dlp updater's messages end with the matching Glyph error code (GX-CMP-001, GX-CMP-002, GX-CMP-003).
-- The Cloudflare tunnel uses http2 instead of QUIC, so idle connections no longer hang on home routers and Docker Desktop.
-- The updater checks once an hour instead of every 5 minutes and also updates cloudflared.
+- Includes Glyph Server 0.15.4, apps protocol 0.17.4 and r-dlp 0.3.0.
+- The bundled r-dlp fallback is now 0.3.0, so even an offline start has the fast surround check.
+- r-dlp updates itself at startup as before; restart the companion to pick up a new release.
