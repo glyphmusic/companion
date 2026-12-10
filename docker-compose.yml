@@ -8,6 +8,12 @@ services:
   companion:
     image: ghcr.io/glyphmusic/companion:latest
     restart: unless-stopped
+    init: true
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
     labels:
       com.centurylinklabs.watchtower.enable: "true"
     environment:
@@ -28,6 +34,11 @@ services:
   tunnel:
     image: cloudflare/cloudflared:latest
     restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
     # http2 (TCP) instead of QUIC (UDP): home routers and Docker Desktop drop
     # idle UDP, then QUIC connections die with "no recent network activity"
     # and requests hang for seconds until the tunnel reconnects.
@@ -39,7 +50,8 @@ services:
       # e.g. ytdlp.glyph.my -> http://companion:8787
       TUNNEL_TOKEN: ${TUNNEL_TOKEN:?set TUNNEL_TOKEN in .env}
     depends_on:
-      - companion
+      companion:
+        condition: service_healthy
 
   # Pulls new companion and cloudflared images. Once an hour is plenty for a
   # weekly build; each look pulls the image again (ghcr answers the cheap

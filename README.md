@@ -20,7 +20,7 @@ home connections. No port has to be opened; the tunnel connects out.
   images).
 - `.github/workflows/image.yml`: checks upstream source commits every 15 minutes,
   builds changed sources, and refreshes the runtime every Monday. Images pass a
-  smoke test before publication. Watchtower checks for images every five minutes.
+  smoke test before publication. Watchtower checks for new images every hour.
 
 ## Setup
 
@@ -66,23 +66,23 @@ signature of `SHA256SUMS.txt` against the Glyph release key (`release-key.pub`,
 for exactly that r-dlp version), validates SHA-256 and the executable version,
 then atomically installs it in
 `/cache/tools/r-dlp`. The cache volume retains it across container replacements.
-Offline startup uses the verified cached executable or the bundled v0.3.0 copy,
+Offline startup uses the verified cached executable or the bundled v0.3.1 copy,
 which the image build pins by its SHA-256. Releases without a valid signature are
 not installed; the verified copy stays.
 Restart only the companion to pick up a new r-dlp release:
-`docker compose restart companion`. Set `GLYPH_RDLP_VERSION=0.3.0` to pin a
+`docker compose restart companion`. Set `GLYPH_RDLP_VERSION=0.3.1` to pin a
 version or `GLYPH_RDLP_AUTO_UPDATE=0` to keep the verified local copy without
 checking GitHub. An explicit `GLYPH_RDLP_PATH` override bypasses this updater.
 
-Three native
-workers are started in advance and reuse HTTP connections and visitor context.
-yt-dlp remains installed for searches, metadata and extraction fallback. To
-temporarily use the original Python worker backend, override `GLYPH_RDLP_PATH`
-with an empty value in Compose and recreate the companion service.
+A persistent native r-dlp process is started in advance, multiplexes concurrent
+lookups over HTTP/2, and reuses connections and visitor context (older r-dlp
+binaries fall back to a worker pool). yt-dlp remains installed for searches,
+metadata and extraction fallback. To temporarily use the original Python worker
+backend, override `GLYPH_RDLP_PATH` with an empty value in Compose and recreate
+the companion service.
 
 The companion keeps a bounded cache of resolved YouTube URLs in memory and
-streams audio ranges without keeping a persistent audio library here. Three
-prestarted native processes resolve different songs concurrently; duplicate
+streams audio ranges without keeping a persistent audio library here. Duplicate
 requests for the same video share one lookup. Audio and metadata work have
 separate capacity limits.
 
@@ -118,7 +118,7 @@ docker compose exec companion glyph-server companion off
 docker compose exec companion glyph-server companion on
 ```
 
-Run them in this folder (`C:\glyph-companion` on PC0373).
+Run them inside your companion Compose directory.
 
 ## Update
 

@@ -1,4 +1,5 @@
 """Install the GitHub release dependency before the server starts."""
+from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import io
 import json
@@ -30,23 +31,60 @@ def version(path):
     return value.removeprefix('v')
 
 
+def sha256_file(path):
+    digest = hashlib.sha256()
+    with open(path, 'rb') as handle:
+        while True:
+            chunk = handle.read(65536)
+            if not chunk:
+                return digest.hexdigest()
+            digest.update(chunk)
+
+
+def _remaining(deadline):
+    seconds = deadline - time.monotonic()
+    if seconds <= 0:
+        raise TimeoutError('Dependency download budget exhausted')
+    return min(6, seconds)
+
+
 def fetch(url, limit, deadline):
-    def remaining():
-        seconds = deadline - time.monotonic()
-        if seconds <= 0:
-            raise TimeoutError('Dependency download budget exhausted')
-        return min(6, seconds)
     request = urllib.request.Request(url, headers={'User-Agent': 'glyph-companion-rdlp-updater'})
-    with urllib.request.urlopen(request, timeout=remaining()) as response:
+    with urllib.request.urlopen(request, timeout=_remaining(deadline)) as response:
         chunks = bytearray()
         while True:
-            remaining()
+            _remaining(deadline)
             chunk = response.read(min(65536, limit + 1 - len(chunks)))
             chunks.extend(chunk)
             if len(chunks) > limit:
                 raise ValueError('Dependency download too large')
             if not chunk:
                 return bytes(chunks)
+
+
+def latest_tag(deadline):
+    """Resolve the latest stable release tag via GitHub's redirect without
+    spending unauthenticated REST API quota (60 req/hr per IP)."""
+    class _NoRedirect(urllib.request.HTTPRedirectHandler):
+        def redirect_request(self, req, fp, code, msg, headers, newurl):
+            return None
+
+    opener = urllib.request.build_opener(_NoRedirect)
+    request = urllib.request.Request(
+        f'{REPO}/releases/latest',
+        method='HEAD',
+        headers={'User-Agent': 'glyph-companion-rdlp-updater'},
+    )
+    try:
+        opener.open(request, timeout=_remaining(deadline))
+    except urllib.error.HTTPError as err:
+        if err.code in (301, 302, 303, 307, 308):
+            location = err.headers.get('Location', '')
+            marker = '/releases/tag/'
+            if marker in location:
+                return location.rsplit(marker, 1)[1].split('?', 1)[0].strip('/')
+        raise
+    raise ValueError('Expected a redirect to the latest stable release')
 
 
 def verify_signature(checksums, signature, tag, key=None):
@@ -115,7 +153,7 @@ def install(binary, destination, expected):
 def cached_version(destination):
     try:
         metadata = json.loads(destination.with_suffix('.json').read_text())
-        if hashlib.sha256(destination.read_bytes()).hexdigest() != metadata['sha256']:
+        if sha256_file(destination) != metadata['sha256']:
             return None
         actual = version(destination)
         return actual if actual == metadata['version'] else None
@@ -123,21 +161,20 @@ def cached_version(destination):
         return None
 
 
-def update(destination=CACHED, bundled=BUNDLED):
+def update(destination=CACHED, bundled=BUNDLED, verified_cache=None):
     current = cached_version(destination)
     if not current:
         current = version(bundled)
         install(bundled.read_bytes(), destination, current)
+    if verified_cache is not None:
+        verified_cache.append(current)
     if os.environ.get('GLYPH_RDLP_AUTO_UPDATE', '1') == '0':
         return current
     deadline = time.monotonic() + 20
     requested = os.environ.get('GLYPH_RDLP_VERSION', 'latest')
     latest = requested == 'latest'
-    if requested == 'latest':
-        release = json.loads(fetch('https://api.github.com/repos/glyphmusic/r-dlp/releases/latest', 256 * 1024, deadline))
-        if release.get('draft') or release.get('prerelease'):
-            raise ValueError('Expected a stable dependency release')
-        requested = release['tag_name']
+    if latest:
+        requested = latest_tag(deadline)
     match = VERSION.fullmatch(requested)
     if not match:
         raise ValueError('Invalid dependency release version')
@@ -149,8 +186,12 @@ def update(destination=CACHED, bundled=BUNDLED):
             return current
     asset = f'r-dlp-{desired}-{target()}.tar.gz'
     base = f'{REPO}/releases/download/v{desired}'
-    listing = fetch(base + '/SHA256SUMS.txt', 65536, deadline)
-    verify_signature(listing, fetch(base + '/SHA256SUMS.txt.minisig', 4096, deadline), f'v{desired}')
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        listing_fut = pool.submit(fetch, base + '/SHA256SUMS.txt', 65536, deadline)
+        sig_fut = pool.submit(fetch, base + '/SHA256SUMS.txt.minisig', 4096, deadline)
+        listing = listing_fut.result()
+        signature = sig_fut.result()
+    verify_signature(listing, signature, f'v{desired}')
     checksums = listing.decode('ascii')
     expected = [line.split()[0] for line in checksums.splitlines()
                 if len(line.split()) == 2 and line.split()[1].lstrip('*') == asset]
@@ -167,13 +208,14 @@ def main():
     configured = os.environ.get('GLYPH_RDLP_PATH', str(CACHED))
     if configured != str(CACHED):
         return 0  # Respect custom executables and the empty Python-backend override.
+    verified_cache = []
     try:
-        selected = update()
+        selected = update(verified_cache=verified_cache)
         print(f'r-dlp dependency ready: {selected}', file=sys.stderr)
         return 0
     except Exception as error:
         # Do not log request URLs or tokens. Offline startup uses verified cache.
-        if cached_version(CACHED):
+        if verified_cache or cached_version(CACHED):
             print(f'r-dlp update unavailable ({type(error).__name__}); using verified cache (GX-CMP-001)', file=sys.stderr)
             return 0
         print(f'r-dlp cache unavailable ({type(error).__name__}); using bundled resolver (GX-CMP-002)', file=sys.stderr)

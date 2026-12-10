@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.5.3 - 2026-12-10
+
+### Changed
+
+- Includes Glyph Server 0.15.6, apps protocol 0.17.6 and r-dlp 0.3.1. r-dlp 0.3.1 serves lookups concurrently and can cancel one that is still running, and the bundled r-dlp fallback is now 0.3.1.
+- A single persistent r-dlp process now handles all lookups (older r-dlp binaries fall back to a worker pool). The image no longer needs the apps repo to build.
+- Container logs are rotated (10 MB, 3 files), the companion starts with an init process, and yt-dlp updates in the background so startup is not delayed by up to 20 seconds. The updater checks for new images every hour.
+
 ## 0.5.2 - 2026-12-09
 
 ### Changed
