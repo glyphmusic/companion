@@ -43,7 +43,7 @@ jobs:
           SCHEDULE: ${{ github.event.schedule }}
           REF_TYPE: ${{ github.ref_type }}
           REF_NAME: ${{ github.ref_name }}
-          SERVER_RELEASE_REF: v0.15.6
+          SERVER_RELEASE_REF: v0.16.4
           RDLP_RELEASE_REF: v0.3.1
         shell: bash
         run: |

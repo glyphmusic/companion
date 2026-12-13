@@ -1,6 +1,5 @@
-# Glyph Companion 0.5.3
+# Glyph Companion 0.5.4
 
-- Includes Glyph Server 0.15.6, apps protocol 0.17.6 and r-dlp 0.3.1.
-- r-dlp 0.3.1 handles several lookups at once and can cancel a running one; the bundled fallback is now 0.3.1.
-- Faster startup (yt-dlp updates in the background), rotated container logs, and hourly update checks.
+- Includes Glyph Server 0.16.4, apps protocol 0.18.3 and r-dlp 0.3.1.
+- The bundled server now has Taste Match, account blocks, owner sessions that survive restarts and the plugin download counts, with the security fixes from 0.16.1.
 - r-dlp updates itself at startup as before; restart the companion to pick up a new release.

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.4 - 2026-12-13
+
+- Includes Glyph Server 0.16.4, apps protocol 0.18.3 and r-dlp 0.3.1. The bundled server now has Taste Match, account blocks, owner sessions that survive restarts and the plugin download counts, with the security fixes from 0.16.1.
+
 ## 0.5.3 - 2026-12-10
 
 ### Changed
