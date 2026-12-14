@@ -3,8 +3,8 @@
 # yt-dlp, ffmpeg and Deno (yt-dlp needs a JS runtime for YouTube).
 # Server sources come from the public repo; r-dlp uses checked release assets.
 FROM rust:1-slim-trixie AS build
-ARG SERVER_REF=v0.15.6
-ARG RDLP_REF=v0.3.1
+ARG SERVER_REF=v0.17.1
+ARG RDLP_REF=v0.3.2
 RUN apt-get update && apt-get install -y --no-install-recommends git ca-certificates binutils && rm -rf /var/lib/apt/lists/*
 WORKDIR /src
 RUN git init glyph-server \
@@ -19,12 +19,12 @@ RUN --mount=type=cache,target=/usr/local/cargo/registry \
     && strip /usr/local/bin/glyph-server
 
 FROM debian:trixie-slim AS rdlp-build
-ARG RDLP_VERSION=0.3.1
+ARG RDLP_VERSION=0.3.2
 # The bundled fallback is pinned by hash: GitHub alone cannot change it.
 # Raise these together with RDLP_VERSION (values from its SHA256SUMS.txt,
 # after `minisign -Vm SHA256SUMS.txt -p release-key.pub` accepted it).
-ARG RDLP_SHA256_X86_64=10a4ce9c4c8150630b4505b874e8f38da5846e6c1abaad029ca6d47e23d3373f
-ARG RDLP_SHA256_AARCH64=2c4c5f0d754bbfc3b7f9d60d41a1177b0ea6dfc76d68434caf28e1ba0e8314c4
+ARG RDLP_SHA256_X86_64=d9ace890f9e2e9fcadba864fdc0421918a2ccb291b02ac0d20f0a38c3e4841ab
+ARG RDLP_SHA256_AARCH64=45acbb4773980954eea99e200f9b1d16532bc48ec10c1f14c5895d9d4ef0bbdb
 RUN apt-get update && apt-get install -y --no-install-recommends curl ca-certificates && rm -rf /var/lib/apt/lists/*
 WORKDIR /rdlp
 RUN set -eu; \

@@ -1,5 +1,3 @@
-# Glyph Companion 0.5.4
+# Glyph Companion 0.5.5 - 2026-12-14
 
-- Includes Glyph Server 0.16.4, apps protocol 0.18.3 and r-dlp 0.3.1.
-- The bundled server now has Taste Match, account blocks, owner sessions that survive restarts and the plugin download counts, with the security fixes from 0.16.1.
-- r-dlp updates itself at startup as before; restart the companion to pick up a new release.
+- Bundles Glyph Server 0.17.1, the Glyph 0.19.0 protocol and r-dlp 0.3.2. The server supports profile setup and discovery through public music preferences.
