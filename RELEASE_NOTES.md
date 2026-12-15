@@ -1,3 +1,3 @@
-# Glyph Companion 0.5.8 - 2026-12-14
+# Glyph Companion 0.5.9 - 2026-12-15
 
-- Bundles Glyph Server 0.17.4, the Glyph 0.19.3 protocol and r-dlp 0.3.3. Includes the follow activity feed, private profile flags for admins, and last seen times kept after a device sign-out.
+- Bundles Glyph Server 0.17.5, the Glyph 0.19.4 protocol and r-dlp 0.3.3. Includes Taste Match share links, artist fans in charts, and recommendation feedback from removals and early skips.
