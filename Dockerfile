@@ -14,8 +14,8 @@ WORKDIR /src/glyph-server
 RUN --mount=type=cache,target=/usr/local/cargo/registry \
     --mount=type=cache,target=/usr/local/cargo/git \
     --mount=type=cache,target=/src/glyph-server/target \
-    cargo build --release -p glyph-server-native \
-    && cp target/release/glyph-server /usr/local/bin/glyph-server \
+    cargo build --profile release-native -p glyph-server-native \
+    && cp target/release-native/glyph-server /usr/local/bin/glyph-server \
     && strip /usr/local/bin/glyph-server
 
 FROM debian:trixie-slim AS rdlp-build
