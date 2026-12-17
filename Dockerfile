@@ -59,6 +59,8 @@ USER glyph
 EXPOSE 8787
 ENV GLYPH_BIND=0.0.0.0:8787
 ENV GLYPH_RDLP_PATH=/cache/tools/r-dlp
+# Docker Desktop forwards this address to the host's local Cloudflare One proxy.
+ENV GLYPH_WARP_PROXY=http://host.docker.internal:40000
 # server.toml and bans.json live in the writable cache volume.
 ENV GLYPH_CONFIG=/cache/server.toml
 HEALTHCHECK --start-period=30s --start-interval=2s --interval=30s --timeout=5s CMD curl -fsS http://127.0.0.1:8787/v1/health >/dev/null || exit 1

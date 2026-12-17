@@ -93,6 +93,31 @@ off; uncached YouTube requests still need the companion.
 If the machine is off, only YouTube is missing: the Worker answers 503 for it
 and every other source keeps working.
 
+## YouTube recovery with Cloudflare One
+
+The companion tries the normal connection first. If YouTube rejects a media
+link, it requests a fresh one. If access is still denied or extraction fails,
+it can retry through Cloudflare One (WARP). It runs yt-dlp and fetches the
+media through the same local HTTP proxy because YouTube can bind a link to
+the requesting IP. Seeks reuse the proxy link for up to five minutes.
+Interrupted transfers resume at the first missing byte when the format,
+revision and file size still match.
+
+On Docker Desktop, connect Cloudflare One in **Local proxy** mode on the host.
+The default is `http://host.docker.internal:40000`. To verify reachability
+from the container, run
+`docker compose exec companion curl -fsS --max-time 8 -x http://host.docker.internal:40000 https://www.cloudflare.com/cdn-cgi/trace`
+and check for `warp=on` or `warp=plus`. The output contains your public IP.
+Set `GLYPH_WARP_PROXY` in `.env` to a different reachable HTTP proxy or leave
+its value empty to disable fallback. Recreate the companion after changes.
+On Linux, the host's loopback address is usually unreachable from a bridge
+network. Keep the proxy private and use an endpoint reachable from the
+container. A missing proxy does not prevent normal playback.
+
+This leaves the host connection and Cloudflare Tunnel alone. WARP chooses
+the egress IP and may reuse it. Post-quantum encryption protects the tunnel
+and does not control IP assignment.
+
 ## Switch it off and on
 
 From any computer, through the Worker's admin API (needs the Worker secret

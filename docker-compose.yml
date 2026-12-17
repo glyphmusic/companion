@@ -28,6 +28,8 @@ services:
       # updated).
       GLYPH_COMPANION_SIGNED_ONLY: ${GLYPH_COMPANION_SIGNED_ONLY:-0}
       GLYPH_CACHE_DIR: /cache
+      # Only after YouTube lookup failures or repeated media denials.
+      GLYPH_WARP_PROXY: ${GLYPH_WARP_PROXY-http://host.docker.internal:40000}
     volumes:
       - cache:/cache
 
