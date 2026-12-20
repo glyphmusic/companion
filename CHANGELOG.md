@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.6 - 2026-12-20
+
+- Bundle Glyph Server 0.18.6 from the protected release commit.
+
 ## 0.6.5 - 2026-12-20
 
 - Bundle Glyph Server 0.18.5 with the synchronized site changelog snapshots.
@@ -130,6 +134,7 @@
 ### Changed
 
 - Several songs are looked up in parallel, and seeking reuses what was already found.
+
 
 
 
