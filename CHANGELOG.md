@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.1 - 2026-12-20
+
+- Bundle Glyph Server 0.18.2 with the contributor-aware artist credits, recommendation improvements and YouTube artist metadata.
+
 ## 0.6.0 - 2026-12-17
 
 - Bundles Glyph Server 0.18.0 and r-dlp 0.3.3.
@@ -114,3 +118,5 @@
 ### Changed
 
 - Several songs are looked up in parallel, and seeking reuses what was already found.
+
+
