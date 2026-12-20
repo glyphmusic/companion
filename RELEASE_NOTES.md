@@ -1,4 +1,6 @@
-# Glyph Companion 0.6.1 - 2026-12-20
+# Glyph Companion 0.6.2 - 2026-12-20
+
+- Bundles Glyph Server 0.18.3 and r-dlp 0.3.3.
 
 - Bundles Glyph Server 0.18.2 and r-dlp 0.3.3.
 
@@ -8,4 +10,5 @@
 
 - Use the Cloudflare One local proxy on the Docker Desktop host when YouTube rejects a refreshed media link or lookup fails. Set `GLYPH_WARP_PROXY` to change the endpoint or disable the fallback.
 - Resume interrupted YouTube transfers from the first missing byte and report the cause if recovery fails.
+
 

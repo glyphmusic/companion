@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.2 - 2026-12-20
+
+- Bundle Glyph Server 0.18.3 with the dependency lockfile correction for all release targets.
+
 ## 0.6.1 - 2026-12-20
 
 - Bundle Glyph Server 0.18.2 with the contributor-aware artist credits, recommendation improvements and YouTube artist metadata.
@@ -118,5 +122,6 @@
 ### Changed
 
 - Several songs are looked up in parallel, and seeking reuses what was already found.
+
 
 
