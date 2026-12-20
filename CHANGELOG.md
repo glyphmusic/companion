@@ -2,23 +2,8 @@
 
 ## 0.6.6 - 2026-12-20
 
-- Bundle Glyph Server 0.18.6 from the protected release commit.
-
-## 0.6.5 - 2026-12-20
-
-- Bundle Glyph Server 0.18.5 with the synchronized site changelog snapshots.
-
-## 0.6.4 - 2026-12-20
-
-- Bundle Glyph Server 0.18.4 with the x509-parser lockfile correction for all release targets.
-
-## 0.6.2 - 2026-12-20
-
-- Bundle Glyph Server 0.18.3 with the dependency lockfile correction for all release targets.
-
-## 0.6.1 - 2026-12-20
-
-- Bundle Glyph Server 0.18.2 with the contributor-aware artist credits, recommendation improvements and YouTube artist metadata.
+- Bundles Glyph Server 0.18.6 and r-dlp 0.3.3.
+- Includes faster artist lookups, more complete credits and personalized mixes.
 
 ## 0.6.0 - 2026-12-17
 
@@ -134,9 +119,3 @@
 ### Changed
 
 - Several songs are looked up in parallel, and seeking reuses what was already found.
-
-
-
-
-
-
