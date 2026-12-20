@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.5 - 2026-12-20
+
+- Bundle Glyph Server 0.18.5 with the synchronized site changelog snapshots.
+
 ## 0.6.4 - 2026-12-20
 
 - Bundle Glyph Server 0.18.4 with the x509-parser lockfile correction for all release targets.
@@ -126,6 +130,7 @@
 ### Changed
 
 - Several songs are looked up in parallel, and seeking reuses what was already found.
+
 
 
 
