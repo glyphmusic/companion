@@ -76,8 +76,9 @@ checking GitHub. An explicit `GLYPH_RDLP_PATH` override bypasses this updater.
 
 A persistent native r-dlp process is started in advance, multiplexes concurrent
 lookups over HTTP/2, and reuses connections and visitor context (older r-dlp
-binaries fall back to a worker pool). yt-dlp remains installed for searches,
-metadata and extraction fallback. To temporarily use the original Python worker
+binaries fall back to a worker pool). Searches ask YouTube's web search
+directly. yt-dlp remains installed for metadata and as the fallback for
+searches and extraction. To temporarily use the original Python worker
 backend, override `GLYPH_RDLP_PATH` with an empty value in Compose and recreate
 the companion service.
 

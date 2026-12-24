@@ -3,7 +3,7 @@
 # yt-dlp, ffmpeg and Deno (yt-dlp needs a JS runtime for YouTube).
 # Server sources come from the public repo; r-dlp uses checked release assets.
 FROM rust:1-slim-trixie AS build
-ARG SERVER_REF=v0.19.0
+ARG SERVER_REF=f4344f6e8833e4babbd053d277107b2b0f78b265
 ARG RDLP_REF=v0.3.4
 RUN apt-get update && apt-get install -y --no-install-recommends git ca-certificates binutils && rm -rf /var/lib/apt/lists/*
 WORKDIR /src
