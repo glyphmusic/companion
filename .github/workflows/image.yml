@@ -43,8 +43,8 @@ jobs:
           SCHEDULE: ${{ github.event.schedule }}
           REF_TYPE: ${{ github.ref_type }}
           REF_NAME: ${{ github.ref_name }}
-          # Server 0.20.0, the commit that runs on api.glyph.my.
-          SERVER_RELEASE_REF: f4344f6e8833e4babbd053d277107b2b0f78b265
+          # Server 0.20.1, the commit that runs on api.glyph.my.
+          SERVER_RELEASE_REF: 615026de69a4a8a16a248693e60eca43e03f267e
           RDLP_RELEASE_REF: v0.3.4
         shell: bash
         run: |
